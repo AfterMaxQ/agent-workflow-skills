@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adaptive Project Lifecycle"
+  short_description: "Choose the lightest reliable workflow for a project task"
+  default_prompt: "Use $adaptive-project-lifecycle to assess task complexity, choose the lightest useful workflow, execute it, verify evidence, and archive project context when needed."

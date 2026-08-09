@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creating Skills"
+  short_description: "Create and validate reusable Agent Skills"
+  default_prompt: "Use $creating-skills when creating, updating, testing, or validating a reusable Agent Skill."

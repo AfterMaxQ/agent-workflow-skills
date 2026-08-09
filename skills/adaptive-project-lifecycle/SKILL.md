@@ -1,0 +1,108 @@
+---
+name: adaptive-project-lifecycle
+description: Use when a user starts, changes, debugs, experiments on, or needs to plan, implement, validate, or archive an uncertain or multi-step task involving code, data, agents, models, documents, or analysis, especially when the right amount of process is unclear.
+---
+
+# Adaptive Project Lifecycle
+
+Choose the lightest process that can produce a trustworthy result. Keep small, clear tasks fast; add questions, documents, approval gates, experiments, and archival only when they reduce real uncertainty or execution risk.
+
+## Start
+
+1. Read the current workspace instructions and only the files relevant to the request.
+2. On first use in a project, follow [project-context-bootstrap.md](references/project-context-bootstrap.md). Read an existing current context file before exploring again.
+3. If an ignored local work profile exists, read it for stable preferences. Never invent or publish personal context.
+4. Decide whether the request is sufficiently specified. Ask one question at a time only when an unknown can change the plan.
+
+Before acting, state the smallest useful intake summary:
+
+- understood goal and expected result;
+- important constraints and assumptions;
+- complexity level (`L0`-`L3`) and why;
+- standard/custom mode recommendation;
+- whether a document or approval gate adds value.
+
+For a clear L0 task, keep this to a few lines and proceed.
+
+## Choose process weight
+
+| Level | Use when | Default action |
+|---|---|---|
+| L0 | Clear, small, reversible, directly verifiable | Execute; report evidence |
+| L1 | A few steps, known approach | Short plan/checklist; execute |
+| L2 | Tradeoffs, experiments, or dependent stages | Design + plan + verification criteria; review before execution unless the user authorized direct execution |
+| L3 | Cross-module/system, long-lived, high-impact, or highly uncertain | Full specification, design, tasks, verification, and phase archive |
+
+Do not create formal documents for L0. Do not ask questions whose answers cannot change the work. If the user explicitly asks for detailed brainstorming, use the detailed path even when the task appears small.
+
+## Select execution mode
+
+If the user chooses a mode, follow it. Otherwise recommend:
+
+- **Standardized** for repeatable work with clear constraints and low risk.
+- **Customized** for novel, exploratory, unusual, or constraint-heavy work.
+
+Explain the recommendation in one or two sentences. The user may override it.
+
+## Compare solution tiers
+
+For L1+ work with meaningful design choice, offer:
+
+1. **Minimum experiment**: fastest test of the key hypothesis; do not present it as production-ready.
+2. **Balanced**: main scenarios, basic evaluation, and reasonable maintainability.
+3. **Complex**: full decomposition, evaluation, failure handling, observability, and long-term maintenance.
+
+For each option state:
+
+- AI execution time and first useful evidence time;
+- time to a runnable result and to the stated acceptance bar;
+- quality expectation;
+- cost, risks, and fit;
+- how to upgrade from it.
+
+Use `0.5h` granularity below four hours, hours or half-days for sub-day work, and days for longer work. If a plan would take more than a few days, split it into milestones with independent evidence. Separate tool/model waiting time from active AI execution time when material.
+
+## Run a first-principles check
+
+For L2/L3 work, or whenever the user asks, answer briefly:
+
+- What business result actually matters?
+- Which steps are necessary, and which are historical habit?
+- Does each node or stage have one clear responsibility?
+- Can a smaller experiment test the central assumption first?
+- Is each stage output the real input needed by the next stage?
+- Can the acceptance check locate failure at the data, model, prompt, workflow, or metric layer?
+
+Use this to change the plan when needed. Do not produce a long philosophical essay.
+
+## Execute and verify
+
+1. Create only the artifacts justified by the selected level. Use [artifact-policy.md](references/artifact-policy.md) and [sop-format.md](references/sop-format.md).
+2. Execute the selected plan in small checkpoints.
+3. After each meaningful step, inspect the output and keep the smallest useful evidence.
+4. Classify failures as input/data quality, model capability, prompt/schema, node responsibility, workflow logic, metric, tool, or environment problems.
+5. If evidence changes the assumptions, update the plan or return to the design decision instead of patching blindly.
+6. Verify the result with tests, metrics, sample comparisons, file checks, or execution output. Generated code or a finished plan is not completion evidence.
+
+If the user authorized direct execution, do not add an unnecessary approval pause; still disclose the chosen approach, material assumptions, and verification method before acting.
+
+## Archive and close
+
+Run the archive gate when a task or phase completes, a plan is replaced, a major requirement changes, active artifacts exceed the level budget, or historical run logs begin to obscure current state. Follow [artifact-policy.md](references/artifact-policy.md).
+
+At close, report:
+
+- result and evidence;
+- acceptance status and remaining gaps;
+- files or systems changed;
+- next action, if any;
+- whether the experience is a candidate for a reusable SOP, reference, or Skill.
+
+Do not create or replace a Skill automatically. Suggest promotion only when the pattern is stable, repeatable, evidence-backed, and useful across projects; require user confirmation before invoking a Skill-authoring workflow.
+
+## References
+
+- [Artifact and archive policy](references/artifact-policy.md)
+- [SOP and project document formats](references/sop-format.md)
+- [First-use context bootstrap](references/project-context-bootstrap.md)
+- [Generic local work-profile template](references/user-work-profile.example.md)
