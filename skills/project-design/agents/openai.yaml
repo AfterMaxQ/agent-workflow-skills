@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Design"
+  short_description: "Turn uncertain work into a decision-ready design"
+  default_prompt: "Use $project-design when a task needs design decisions, option comparison, or acceptance scenarios before implementation."

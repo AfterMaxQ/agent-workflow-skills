@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Planning"
+  short_description: "Turn an accepted design into executable steps"
+  default_prompt: "Use $project-planning when an accepted design needs an ordered plan with inputs, outputs, checks, and handoffs."

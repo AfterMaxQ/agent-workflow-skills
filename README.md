@@ -41,6 +41,15 @@ It covers:
 - project-asset consolidation and recoverable archival;
 - optional promotion of stable experience into a reusable Skill.
 
+### Stage Skills
+
+The lifecycle router hands work to these focused Skills when the task needs more than direct execution:
+
+- `project-design`: turns uncertainty and tradeoffs into a decision-ready `design.md`;
+- `project-planning`: turns an accepted design into a step-by-step `plan.md`;
+- `inline-project-execution`: reads the current plan and executes one verified step at a time in the current session;
+- `verification-and-archive`: checks acceptance evidence, classifies gaps, and consolidates current project state.
+
 ### `creating-skills`
 
 The Skill-authoring workflow. It is used when a user explicitly asks for a Skill or confirms that a repeated project pattern is ready to be packaged.
@@ -63,10 +72,18 @@ Any task or project
         |
         v
 adaptive-project-lifecycle
-  context -> complexity -> plan -> execute -> verify -> archive
-        |
-        | stable, repeated, evidence-backed pattern
-        v
+  context -> complexity -> route
+                    |
+       +------------+-------------+
+       |                          |
+       v                          v
+ project-design -> project-planning -> inline-project-execution
+                                              |
+                                              v
+                                    verification-and-archive
+                                              |
+                    stable, repeated, evidence-backed pattern
+                                              v
 creating-skills
   baseline (RED) -> smallest useful Skill (GREEN) -> refactor -> promote
         |
@@ -74,7 +91,15 @@ creating-skills
         +----------------------> future project tasks
 ```
 
-`adaptive-project-lifecycle` is the default entry point. It decides how much process a task needs and carries the task through execution and verification. Most work stops there.
+`adaptive-project-lifecycle` is the default entry point. It decides how much process a task needs and routes L2/L3 work through the focused stage Skills. Most work stops after execution and verification; only stable reusable patterns continue to `creating-skills`.
+
+The normal document handoff is:
+
+```text
+project.md -> design.md -> plan.md -> inline execution -> verification.md
+```
+
+The executor follows the current plan rather than inventing new steps. If the plan and design conflict, execution stops and returns to the stage that owns the decision.
 
 `creating-skills` is a conditional side path. Use it only when the project reveals a repeatable pattern that is valuable across future tasks, and only after a baseline behavior test shows what the unassisted agent gets wrong. The resulting Skill then becomes reusable guidance for the next project lifecycle.
 
@@ -216,9 +241,27 @@ Use creating-skills.
 First decide whether this is a stable reusable pattern. Run or obtain a baseline behavior test before producing the final Skill package.
 ```
 
+For an approved multi-step project, the stages can be addressed directly when the Agent does not auto-route them:
+
+```text
+Use project-design for the decision-ready design.
+Use project-planning after the design is accepted.
+Use inline-project-execution to execute the current plan step by step.
+Use verification-and-archive after each meaningful phase or at closeout.
+```
+
 The core instructions are written to be portable across Codex, Claude Code, Qwen Code, and other agents that support `SKILL.md`. The optional `agents/openai.yaml` files provide Codex-facing metadata without making the workflow depend on one vendor.
 
 ## Repository layout
+
+The core packages under `skills/` are:
+
+- `adaptive-project-lifecycle/` - entry point and router;
+- `project-design/` - design decision contract;
+- `project-planning/` - executable plan contract;
+- `inline-project-execution/` - plan-driven in-session execution;
+- `verification-and-archive/` - acceptance evidence and recoverable closeout;
+- `creating-skills/` - tested Skill promotion path.
 
 ```text
 skills/

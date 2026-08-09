@@ -1,0 +1,78 @@
+---
+name: inline-project-execution
+description: Use when an accepted plan exists and the user wants implementation in the current session, especially when each step needs preflight checks, local verification, or a safe return path for changed assumptions.
+---
+
+# Inline Project Execution
+
+Execute the current plan in the current session, one inspectable step at a time. This Skill embeds plan-driven checkpoints and evidence-first behavior; it has no runtime dependency on another workflow plugin.
+
+## When to use
+
+Use when `plan.md` or an equivalent accepted checklist exists and implementation is authorized. Use for code, data, agent, model, document, and configuration work that should be traceable to a prior decision.
+
+Do not use to invent an architecture, repair an unclear acceptance bar, or continue after the current plan conflicts with the design.
+
+## Source of truth
+
+Read these before changing anything:
+
+1. latest user confirmation;
+2. current `project.md`;
+3. accepted `spec.md` and `design.md`, when present;
+4. current `plan.md`;
+5. existing verification evidence and the working-tree state.
+
+If the documents disagree, stop and report the conflict. Do not silently rewrite the design or plan while executing.
+
+## Inline loop
+
+Repeat this loop for one plan step at a time:
+
+1. **Select:** identify the first incomplete step and restate its input, action, output, verification, failure behavior, and done condition.
+2. **Preflight:** inspect the relevant files, dependencies, fixtures, commands, and current diff. Confirm the step's prerequisites exist.
+3. **Execute:** make the smallest changes needed for this step. Keep implementation details inside the selected design and task boundary.
+4. **Inspect:** read the changed files and actual command or runtime output. Check schema, types, paths, side effects, and diff scope.
+5. **Verify:** run the step's stated check and preserve the smallest useful evidence.
+6. **Record:** mark the step pass, partial, blocked, or fail in the active project evidence. State assumptions changed during execution.
+7. **Continue:** move to the next step only when the done condition is met.
+
+Do not batch several unverified steps just because they appear related. If the user authorized direct execution, skip an unnecessary approval pause but still disclose the approach, material assumptions, and verification method.
+
+## Stop and return conditions
+
+- Missing input, fixture, dependency, or permission: mark the step blocked and state what is needed.
+- Implementation defect contained within the current task: fix it, then re-run the step check.
+- Design, interface, schema, or acceptance change: stop and return to `project-design`.
+- Task ordering or missing detail in the plan: stop and return to `project-planning`.
+- Environment or tool failure: record the exact observable error and separate it from code correctness.
+- Evidence contradicts an assumption: update the decision before continuing.
+
+Never hide a blocked step by substituting an unapproved fallback or by marking it complete.
+
+## Checkpoint report
+
+After each meaningful step, report:
+
+```text
+Step: <number and name>
+Status: pass / partial / blocked / fail
+Changed: <files or systems>
+Evidence: <command, test, metric, sample, or output>
+Next: <next step or return decision>
+```
+
+Completion requires acceptance evidence from the plan, not merely a changed file, generated output, or a successful command unrelated to the acceptance bar.
+
+## Common mistakes
+
+- starting implementation before reading the current plan;
+- guessing missing schemas or fixtures under time pressure;
+- changing the design in the middle of a task without recording it;
+- continuing after a verification failure;
+- reporting only that a command ran instead of what it proved;
+- committing or publishing changes that the user did not authorize.
+
+## Quick check
+
+Before claiming the phase is complete, confirm every selected step is pass or explicitly accepted as partial, all acceptance evidence is recorded, and any unresolved issue has a named next action.

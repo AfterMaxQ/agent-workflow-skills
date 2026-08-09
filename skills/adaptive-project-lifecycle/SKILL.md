@@ -35,6 +35,39 @@ For a clear L0 task, keep this to a few lines and proceed.
 
 Do not create formal documents for L0. Do not ask questions whose answers cannot change the work. If the user explicitly asks for detailed brainstorming, use the detailed path even when the task appears small.
 
+## Stage routing
+
+Keep this Skill as the entry point and route stage work to the smallest matching Skill:
+
+- L0: execute directly; use `verification-and-archive` only when the result needs a formal closeout.
+- L1: create a short checklist, then use `inline-project-execution` when step-by-step evidence matters.
+- L2/L3 without an accepted design: **REQUIRED NEXT SKILL:** use `project-design`.
+- An accepted design without an executable plan: **REQUIRED NEXT SKILL:** use `project-planning`.
+- An accepted plan ready for implementation: **REQUIRED NEXT SKILL:** use `inline-project-execution`.
+- A completed step, experiment, or phase: **REQUIRED NEXT SKILL:** use `verification-and-archive`.
+- A stable, repeated, evidence-backed pattern: suggest `creating-skills` only after closeout and user confirmation.
+
+Do not duplicate the full stage workflow here. The stage Skill owns its output contract; this Skill owns routing, complexity, mode, and escalation decisions.
+Do not route this lifecycle to Superpowers or another external execution-planning Skill. The repository's `inline-project-execution` stage is the execution path; it embeds the needed checkpoint discipline without a plugin dependency.
+
+## Document handoff contract
+
+When project artifacts exist, use this precedence:
+
+1. latest user confirmation;
+2. current `project.md`;
+3. accepted `spec.md` and `design.md`;
+4. current `plan.md`;
+5. verification evidence and temporary inference.
+
+The normal handoff is:
+
+```text
+project.md -> design.md -> plan.md -> inline execution -> verification.md
+```
+
+If two active documents conflict, stop the handoff and route back to the stage that owns the conflict. Never let the executor silently redesign the project.
+
 ## Select execution mode
 
 If the user chooses a mode, follow it. Otherwise recommend:
@@ -78,11 +111,14 @@ Use this to change the plan when needed. Do not produce a long philosophical ess
 ## Execute and verify
 
 1. Create only the artifacts justified by the selected level. Use [artifact-policy.md](references/artifact-policy.md) and [sop-format.md](references/sop-format.md).
-2. Execute the selected plan in small checkpoints.
-3. After each meaningful step, inspect the output and keep the smallest useful evidence.
-4. Classify failures as input/data quality, model capability, prompt/schema, node responsibility, workflow logic, metric, tool, or environment problems.
-5. If evidence changes the assumptions, update the plan or return to the design decision instead of patching blindly.
-6. Verify the result with tests, metrics, sample comparisons, file checks, or execution output. Generated code or a finished plan is not completion evidence.
+2. If an accepted plan exists, hand implementation to `inline-project-execution`; do not duplicate its step loop here.
+3. Execute or supervise the selected plan in small checkpoints.
+4. After each meaningful step, inspect the output and keep the smallest useful evidence.
+5. Classify failures as input/data quality, model capability, prompt/schema, node responsibility, workflow logic, metric, tool, or environment problems.
+6. If evidence changes the assumptions, update the plan or return to the design decision instead of patching blindly.
+7. Verify the result with tests, metrics, sample comparisons, file checks, or execution output. Generated code or a finished plan is not completion evidence.
+
+After a step, experiment, or phase, hand closeout to `verification-and-archive` so acceptance status, remaining gaps, and current project assets are consolidated.
 
 Use repository-relative paths in user-facing updates. Do not echo local absolute paths, usernames, credentials, or internal URLs unless the user explicitly needs that exact value and the environment permits disclosure.
 

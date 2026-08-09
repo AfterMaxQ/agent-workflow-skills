@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verification and Archive"
+  short_description: "Close work with evidence and a clean current state"
+  default_prompt: "Use $verification-and-archive after execution or a phase change to verify acceptance, classify gaps, and archive superseded project assets."
