@@ -101,7 +101,7 @@ project.md#Execution-Queue -> inline execution ->
 project.md#Acceptance-and-Evidence
 ```
 
-For L2/L3 work, `project.md` is the only editable source of truth. Spec, Design, Plan, and Verification are sections in that file. A standalone `spec.md`, `design.md`, `plan.md`, or `verification.md` is generated only when a user or external reviewer needs a read-only view, and it must point back to `project.md`.
+For L2/L3 work, `project.md` is the only editable source of truth. `Requirements`, `Design Decisions`, `Execution Queue`, and `Acceptance and Evidence` are sections in that file. An independent read-only view is generated only when a user or external reviewer needs one, and it must point back to `project.md`.
 
 The executor follows the current `Execution Queue` rather than inventing new steps. If the project state and a derived view conflict, `project.md` wins. Execution stops when a change affects scope, interfaces, architecture, or the acceptance bar.
 

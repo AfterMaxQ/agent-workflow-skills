@@ -47,7 +47,7 @@ Do not batch several unverified steps just because they appear related. If the u
 - Environment or tool failure: record the exact observable error and separate it from code correctness.
 - Evidence contradicts an assumption: update the decision before continuing.
 
-Never hide a blocked step by substituting an unapproved fallback or by marking it complete. Do not create a parallel `plan.md` or `verification.md` to avoid updating `project.md`.
+Never hide a blocked step by substituting an unapproved fallback or by marking it complete. Do not create a parallel project document to avoid updating `project.md`.
 
 ## Checkpoint report
 

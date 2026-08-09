@@ -78,7 +78,7 @@ Use one editable `project.md` for L2/L3 work. Populate only the sections justifi
 ## Archive Links
 ```
 
-The `Requirements`, `Design Decisions`, and `Execution Queue` sections are the spec, design, and plan views. Do not create `spec.md`, `design.md`, or `plan.md` by default.
+The `Requirements`, `Design Decisions`, and `Execution Queue` sections are the requirements, design, and execution views. Do not create separate project documents by default.
 
 ## Optional traceability mode
 
@@ -102,7 +102,7 @@ Generate a separate view only when the user or an external consumer needs one:
 > Apply changes to `project.md`, then regenerate this view.
 ```
 
-Views may be named `spec.md`, `design.md`, `plan.md`, or `verification.md` in a requested destination. They are snapshots, not editable project state.
+Views use the destination and naming convention required by the requesting consumer. They are snapshots, not editable project state.
 
 ## SOP step format
 

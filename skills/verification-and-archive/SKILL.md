@@ -15,7 +15,7 @@ Do not use to certify work from file existence, a generated answer, or one unrel
 
 ## Read before closing
 
-Read the latest user confirmation, current `project.md`, any explicit derived views as read-only snapshots, step evidence, and the working-tree or runtime state. For L1 work, read the accepted short checklist. If an old standalone document conflicts with `project.md`, reconcile the conflict in `project.md` before judging completion.
+Read the latest user confirmation, current `project.md`, any explicit derived views as read-only snapshots, step evidence, and the working-tree or runtime state. For L1 work, read the accepted short checklist. If a derived view conflicts with `project.md`, use `project.md` before judging completion.
 
 ## Acceptance result
 
@@ -32,7 +32,7 @@ Update the `Acceptance and Evidence` section in the current `project.md` using t
 
 Evidence must point to an observable check such as a test result, metric, representative comparison, schema check, file check, visual inspection, or execution output. State which acceptance scenario each piece of evidence supports.
 
-If the user or an external consumer explicitly requests a standalone closeout, generate `views/verification.md` from `project.md` and mark it derived read-only. Never use that view as the editable acceptance record.
+If the user or an external consumer explicitly requests a standalone closeout, generate a clearly labeled read-only view from `project.md` at the requested destination. Never use that view as the editable acceptance record.
 
 ## Failure classification
 
@@ -54,8 +54,8 @@ If evidence changes an assumption, return to `project-design` or `project-planni
 Run the gate when a task or phase completes, the execution queue or approach is replaced, a major requirement changes, or active artifacts exceed the project level budget.
 
 1. Identify the current goal, decision, execution queue, result, evidence, and open questions.
-2. Consolidate current truth in `project.md`; do not maintain parallel active design, plan, or verification files.
-3. Move superseded views, rejected decisions, old run logs, and temporary notes to `archive/YYYY-MM-DD-milestone/`.
+2. Consolidate current truth in `project.md`; do not maintain parallel active project documents.
+3. Move replaced views, rejected decisions, historical run logs, and temporary notes to `archive/YYYY-MM-DD-milestone/`.
 4. Write `summary.md` with the milestone goal, final decision, evidence, rejected options, and downstream impact.
 5. Update `project.md` with the archive link and next action.
 6. Check links and confirm a new agent can understand the current state without reading the full archive.

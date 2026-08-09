@@ -15,7 +15,7 @@ Do not create a formal design for a clear L0 task or an unchanged design that al
 
 ## Required output
 
-For L2/L3 work, create or update one current `project.md` in the active project area. `project.md` is the only editable source of project truth. Do not create `design-v2.md`, `final-design.md`, or a parallel active `design.md`.
+For L2/L3 work, create or update one current `project.md` in the active project area. `project.md` is the only editable source of project truth. Do not create duplicate active project documents.
 
 The design content belongs in the `Design Decisions` section of `project.md`, alongside the requirements it answers and the acceptance evidence it must support. The active file should contain these sections as needed:
 
@@ -39,14 +39,14 @@ The design content belongs in the `Design Decisions` section of `project.md`, al
 
 Keep option comparisons in the `Options` section and the selected decision in `Design Decisions`; do not create a separate design file just to hold them. For L1 work, use the short task format and do not create `project.md` unless the project has crossed into L2/L3.
 
-If a user or external reviewer explicitly needs a standalone design document, generate `views/design.md` or the requested destination from `project.md` and include:
+If a user or external reviewer explicitly needs a standalone design view, generate a clearly labeled read-only snapshot from `project.md` at the requested destination and include:
 
 ```markdown
 > Derived read-only view from `project.md`.
 > Apply changes to `project.md`, then regenerate this view.
 ```
 
-Never accept direct edits to a derived view as the current design. Consolidate legacy design content into `project.md` before proceeding.
+Never accept direct edits to a derived view as the current design.
 
 ## Design rules
 

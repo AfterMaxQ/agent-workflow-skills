@@ -27,7 +27,7 @@ If these conflict, stop and report the conflict. Do not silently choose a side.
 
 ## Required output
 
-For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidence` sections in the current `project.md`. Do not create or update an active `plan.md`, `plan-v2.md`, or `final-final.md`.
+For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidence` sections in the current `project.md`. Do not create or maintain a parallel active project document beside `project.md`.
 
 ```markdown
 # Project or change name
@@ -57,7 +57,7 @@ For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidenc
 ## Open Questions
 ```
 
-The `Execution Queue` is the plan view. If the user or an external consumer explicitly requests a standalone plan, generate `views/plan.md` from `project.md` and mark it derived read-only. Apply any requested plan change to `project.md` first.
+The `Execution Queue` is the execution view. If the user or an external consumer explicitly requests a standalone view, generate a clearly labeled read-only snapshot from `project.md`. Apply any requested change to `project.md` first.
 
 For L1 work, keep using one short checklist; do not create `project.md` only to satisfy this Skill.
 

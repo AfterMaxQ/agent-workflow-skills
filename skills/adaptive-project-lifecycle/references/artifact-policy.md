@@ -11,7 +11,7 @@ Use project artifacts to preserve current truth and verification evidence, not t
 | L2 | One editable `project.md`; optional `runs/` for raw experiment evidence |
 | L3 | One editable `project.md`; optional `runs/`, milestone summaries, and recoverable archive |
 
-Do not create active editable copies such as `spec.md`, `design.md`, `plan.md`, or `verification.md` beside `project.md`. Do not create multiple active versions such as `plan-v2.md` or `final-final.md`. Put rejected or superseded material in the archive.
+Do not create active editable copies beside `project.md`. Do not create multiple active versions of the same project artifact. Put rejected or superseded material in the archive.
 
 ## Single source and views
 
@@ -31,7 +31,7 @@ Spec, design, plan, and verification are section names, not default filenames. I
 > Apply changes to `project.md`, then regenerate this view.
 ```
 
-Never treat a generated view as a second source of truth. If legacy active documents already exist, consolidate their current truth into `project.md` before continuing and mark the old files as derived or archive them.
+Never treat a generated view as a second source of truth.
 
 ## Optional traceability
 
@@ -50,7 +50,7 @@ Use `REQ-*`, `DEC-*`, `TASK-*`, and `ACC-*` links only in that mode. For L0/L1 w
 projects/<project-id>/
 ├── project.md             # only editable project source for L2/L3
 ├── runs/                  # optional raw experiment evidence
-├── views/                 # optional generated read-only spec/design/plan views
+├── views/                 # optional generated read-only views
 └── archive/               # recoverable historical material
 ```
 
@@ -73,7 +73,7 @@ Do not edit a derived view directly and do not mechanically rewrite every sectio
 Run it after completion, a phase change, a replaced approach, a major requirement change, or when active evidence exceeds the level budget.
 
 1. Identify the current goal, decisions, active tasks, result, evidence, and open questions.
-2. Consolidate current truth into `project.md`; do not maintain parallel active spec/design/plan/verification files.
+2. Consolidate current truth into `project.md`; do not maintain parallel active project documents.
 3. Move superseded views, rejected decisions, old run logs, and temporary notes to `archive/YYYY-MM-DD-milestone/`.
 4. Write `summary.md` with the milestone goal, final decision, evidence, rejected options, and downstream impact.
 5. Update `project.md` with the archive link and current next step.
