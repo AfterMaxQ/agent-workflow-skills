@@ -15,11 +15,11 @@ Do not use to resolve an undecided architecture. Return to `project-design` when
 
 ## Read before planning
 
-Read the current project state and the latest applicable design/specification. Treat them as the source of truth in this order:
+Read the current project state and the latest applicable requirements/design content. Treat them as the source of truth in this order:
 
 1. latest user confirmation;
 2. current `project.md`;
-3. accepted `design.md` and `spec.md`;
+3. explicit derived views, only as snapshots to inspect;
 4. existing verification evidence;
 5. temporary inference.
 
@@ -27,20 +27,20 @@ If these conflict, stop and report the conflict. Do not silently choose a side.
 
 ## Required output
 
-Create or update one current `plan.md` in the active project area. Do not create `plan-v2.md` or `final-final.md`.
+For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidence` sections in the current `project.md`. Do not create or update an active `plan.md`, `plan-v2.md`, or `final-final.md`.
 
 ```markdown
-# Project or change name - Implementation Plan
+# Project or change name
 
-## Goal
-## Selected approach
-## Global constraints
-## Current inputs and dependencies
-## Acceptance evidence
+## Current State
+## Goal and Scope
+## Requirements
+## Design Decisions
+## Execution Queue
 
-### Task 1: Action name
+### Task title
 
-- Files or systems:
+- Related decisions:
 - Depends on:
 - Input:
 - Action:
@@ -49,25 +49,32 @@ Create or update one current `plan.md` in the active project area. Do not create
 - If it fails:
 - Done when:
 - Estimated AI execution time:
+- Status: todo / doing / blocked / done
 
-## Execution order and checkpoints
-## Stop or return conditions
+## Execution Checkpoints
+## Stop or Return Conditions
+## Acceptance and Evidence
+## Open Questions
 ```
+
+The `Execution Queue` is the plan view. If the user or an external consumer explicitly requests a standalone plan, generate `views/plan.md` from `project.md` and mark it derived read-only. Apply any requested plan change to `project.md` first.
+
+For L1 work, keep using one short checklist; do not create `project.md` only to satisfy this Skill.
 
 ## Step rules
 
-- Make each task one independently inspectable action.
+- Make each task in `project.md` one independently inspectable action.
 - Put the exact input and expected output in every task.
 - Define the check before handing the task to `inline-project-execution`.
 - State dependencies and whether a task can run in parallel.
 - Include representative examples, fixtures, commands, schemas, or file paths when known.
 - Replace placeholders with a concrete action or an explicit open question.
-- Keep implementation details subordinate to the accepted design; do not redesign silently.
+- Keep implementation details subordinate to the accepted design in `project.md`; do not redesign silently.
 - Split work longer than a few days into milestones with independent evidence.
 
 ## Handoff to execution
 
-The plan is ready only when the executor can start Task 1 without asking what the task means. `inline-project-execution` must be able to read the current step, its preconditions, expected output, verification, and failure behavior from this file.
+The plan is ready only when the executor can start the first incomplete task without asking what it means. `inline-project-execution` must be able to read the current step, its preconditions, expected output, verification, and failure behavior from `project.md`.
 
 For every task, define a stop condition for changed assumptions, missing inputs, conflicting documents, or an acceptance check that cannot be run. A blocked task is not a failed implementation; record the reason and return to the appropriate design or requirements decision.
 

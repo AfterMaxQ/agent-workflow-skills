@@ -50,23 +50,36 @@ Keep this Skill as the entry point and route stage work to the smallest matching
 Do not duplicate the full stage workflow here. The stage Skill owns its output contract; this Skill owns routing, complexity, mode, and escalation decisions.
 Do not route this lifecycle to Superpowers or another external execution-planning Skill. The repository's `inline-project-execution` stage is the execution path; it embeds the needed checkpoint discipline without a plugin dependency.
 
-## Document handoff contract
+## Artifact selection and source-of-truth contract
 
-When project artifacts exist, use this precedence:
+Choose artifacts before choosing stage depth:
+
+- L0: no formal project file unless the task itself produces an artifact.
+- L1: one short `task.md` or checklist when a few steps need tracking.
+- L2/L3: one editable `project.md` containing current state, requirements, design decisions, execution queue, acceptance evidence, and open questions.
+
+For L2/L3, `project.md` is the only editable source of project truth. The words `spec`, `design`, `plan`, and `verification` refer to sections in that file. Do not create or maintain active parallel `spec.md`, `design.md`, `plan.md`, or `verification.md` files.
+
+Create a separate `views/spec.md`, `views/design.md`, `views/plan.md`, or `views/verification.md` only when the user or an external consumer explicitly needs a readable snapshot. Mark each view as derived and read-only; apply changes to `project.md`, then regenerate the view.
+
+Enable `REQ-*`, `DEC-*`, `TASK-*`, and `ACC-*` IDs plus impact analysis only when a change can affect multiple dependent stages, an interface, an acceptance metric, multiple owners, or a high-impact decision. Plain headings are the default for L0/L1 and small L2 work.
+
+Use this precedence when artifacts exist:
 
 1. latest user confirmation;
 2. current `project.md`;
-3. accepted `spec.md` and `design.md`;
-4. current `plan.md`;
-5. verification evidence and temporary inference.
+3. explicit derived views, only as snapshots to inspect;
+4. raw verification evidence and temporary inference.
 
 The normal handoff is:
 
 ```text
-project.md -> design.md -> plan.md -> inline execution -> verification.md
+project.md#Requirements -> project.md#Design-Decisions ->
+project.md#Execution-Queue -> inline execution ->
+project.md#Acceptance-and-Evidence
 ```
 
-If two active documents conflict, stop the handoff and route back to the stage that owns the conflict. Never let the executor silently redesign the project.
+If a legacy active document conflicts with `project.md`, stop and consolidate the conflict into `project.md` before continuing. Never let a view or executor become a second source of truth or silently redesign the project.
 
 ## Select execution mode
 
@@ -110,12 +123,12 @@ Use this to change the plan when needed. Do not produce a long philosophical ess
 
 ## Execute and verify
 
-1. Create only the artifacts justified by the selected level. Use [artifact-policy.md](references/artifact-policy.md) and [sop-format.md](references/sop-format.md).
-2. If an accepted plan exists, hand implementation to `inline-project-execution`; do not duplicate its step loop here.
+1. Create only the artifacts justified by the selected level. For L2/L3, update `project.md` rather than creating separate spec/design/plan/verification files. Use [artifact-policy.md](references/artifact-policy.md) and [sop-format.md](references/sop-format.md).
+2. If an accepted execution queue exists in `project.md`, hand implementation to `inline-project-execution`; do not duplicate its step loop here.
 3. Execute or supervise the selected plan in small checkpoints.
 4. After each meaningful step, inspect the output and keep the smallest useful evidence.
 5. Classify failures as input/data quality, model capability, prompt/schema, node responsibility, workflow logic, metric, tool, or environment problems.
-6. If evidence changes the assumptions, update the plan or return to the design decision instead of patching blindly.
+6. If evidence changes the assumptions, update `project.md`'s execution queue or return to the design decision instead of patching blindly.
 7. Verify the result with tests, metrics, sample comparisons, file checks, or execution output. Generated code or a finished plan is not completion evidence.
 
 After a step, experiment, or phase, hand closeout to `verification-and-archive` so acceptance status, remaining gaps, and current project assets are consolidated.

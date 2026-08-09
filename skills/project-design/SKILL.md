@@ -15,36 +15,47 @@ Do not create a formal design for a clear L0 task or an unchanged design that al
 
 ## Required output
 
-Create or update one current `design.md` in the active project area. Do not create `design-v2.md`, `final-design.md`, or parallel active copies. Keep private project data outside public Skill repositories.
+For L2/L3 work, create or update one current `project.md` in the active project area. `project.md` is the only editable source of project truth. Do not create `design-v2.md`, `final-design.md`, or a parallel active `design.md`.
 
-The document must use this structure:
+The design content belongs in the `Design Decisions` section of `project.md`, alongside the requirements it answers and the acceptance evidence it must support. The active file should contain these sections as needed:
 
 ```markdown
 # Project or change name
 
-## Background
-## Goal and non-goals
-## Constraints and assumptions
-## Complexity and mode
+## Current State
+## Goal and Scope
+## Requirements
 ## Options
 ### Minimum experiment
 ### Balanced
 ### Complex
-## Selected approach and reason
-## First-principles check
-## Acceptance scenarios
-## Risks and rollback
-## Open questions
+## Design Decisions
+## First-Principles Check
+## Risks and Rollback
+## Execution Queue
+## Acceptance and Evidence
+## Open Questions
 ```
+
+Keep option comparisons in the `Options` section and the selected decision in `Design Decisions`; do not create a separate design file just to hold them. For L1 work, use the short task format and do not create `project.md` unless the project has crossed into L2/L3.
+
+If a user or external reviewer explicitly needs a standalone design document, generate `views/design.md` or the requested destination from `project.md` and include:
+
+```markdown
+> Derived read-only view from `project.md`.
+> Apply changes to `project.md`, then regenerate this view.
+```
+
+Never accept direct edits to a derived view as the current design. Consolidate legacy design content into `project.md` before proceeding.
 
 ## Design rules
 
-1. Separate user-provided facts, observed facts, assumptions, and unknowns.
+1. Separate user-provided facts, observed facts, assumptions, and unknowns inside `project.md`.
 2. State the business outcome before discussing implementation details.
 3. Make non-goals explicit so the scope cannot silently expand.
 4. Compare the minimum experiment, balanced, and complex options when there is a material choice.
 5. For every option state AI execution time, first useful evidence time, runnable-result time, acceptance-bar time, quality expectation, cost, risks, fit, and upgrade path. Use `0.5h` below four hours, hours or half-days for sub-day work, and milestones for longer work.
-6. Include acceptance scenarios that name the input, expected result, and observable check.
+6. Include acceptance scenarios in `project.md` that name the input, expected result, and observable check.
 7. Include rollback or containment for changes that could affect existing behavior.
 
 ## First-principles check
@@ -60,9 +71,15 @@ Answer briefly:
 
 Change the selected approach when this check exposes unnecessary complexity or an untestable assumption.
 
+## Traceability and impact
+
+Use stable `REQ-*`, `DEC-*`, `TASK-*`, and `ACC-*` IDs only when the project has multiple dependent stages, an interface or material metric, multiple owners, or a high-impact decision. Otherwise use plain headings.
+
+When a requirement or acceptance condition changes, update `project.md`, inspect downstream design content, and mark uncertain decisions or tasks `needs-review`. Do not mechanically rewrite every section or continue against a stale acceptance bar.
+
 ## Handoff
 
-Before handing off to `project-planning`, ensure the selected approach, acceptance scenarios, dependencies, risks, and open questions are explicit. If an unresolved question changes the architecture or acceptance bar, stop and surface it instead of inventing an answer.
+Before handing off to `project-planning`, ensure the selected approach, acceptance scenarios, dependencies, risks, open questions, and the next executable section of `project.md` are explicit. If an unresolved question changes the architecture or acceptance bar, stop and surface it instead of inventing an answer.
 
 Do not implement production changes while the design is still undecided. If the user explicitly authorizes a reversible experiment, record that as the selected approach and keep the experiment boundary clear.
 

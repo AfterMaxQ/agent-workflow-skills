@@ -1,4 +1,4 @@
 interface:
   display_name: "Inline Project Execution"
-  short_description: "Execute an accepted plan one verified step at a time"
-  default_prompt: "Use $inline-project-execution when an accepted plan is ready for step-by-step implementation with checkpoints and evidence."
+  short_description: "Execute an accepted queue one verified step at a time"
+  default_prompt: "Use $inline-project-execution when project.md has an accepted Execution Queue ready for step-by-step implementation with checkpoints and evidence."

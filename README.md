@@ -45,10 +45,10 @@ It covers:
 
 The lifecycle router hands work to these focused Skills when the task needs more than direct execution:
 
-- `project-design`: turns uncertainty and tradeoffs into a decision-ready `design.md`;
-- `project-planning`: turns an accepted design into a step-by-step `plan.md`;
-- `inline-project-execution`: reads the current plan and executes one verified step at a time in the current session;
-- `verification-and-archive`: checks acceptance evidence, classifies gaps, and consolidates current project state.
+- `project-design`: turns uncertainty and tradeoffs into the `Design Decisions` section of the editable `project.md`;
+- `project-planning`: turns an accepted design into the `Execution Queue` section of `project.md`;
+- `inline-project-execution`: reads the current execution queue and executes one verified step at a time in the current session;
+- `verification-and-archive`: checks acceptance evidence, updates `project.md`, classifies gaps, and consolidates current project state.
 
 ### `creating-skills`
 
@@ -93,13 +93,33 @@ creating-skills
 
 `adaptive-project-lifecycle` is the default entry point. It decides how much process a task needs and routes L2/L3 work through the focused stage Skills. Most work stops after execution and verification; only stable reusable patterns continue to `creating-skills`.
 
-The normal document handoff is:
+The normal project handoff is:
 
 ```text
-project.md -> design.md -> plan.md -> inline execution -> verification.md
+project.md#Requirements -> project.md#Design-Decisions ->
+project.md#Execution-Queue -> inline execution ->
+project.md#Acceptance-and-Evidence
 ```
 
-The executor follows the current plan rather than inventing new steps. If the plan and design conflict, execution stops and returns to the stage that owns the decision.
+For L2/L3 work, `project.md` is the only editable source of truth. Spec, Design, Plan, and Verification are sections in that file. A standalone `spec.md`, `design.md`, `plan.md`, or `verification.md` is generated only when a user or external reviewer needs a read-only view, and it must point back to `project.md`.
+
+The executor follows the current `Execution Queue` rather than inventing new steps. If the project state and a derived view conflict, `project.md` wins. Execution stops when a change affects scope, interfaces, architecture, or the acceptance bar.
+
+### One source, optional views
+
+The repository deliberately avoids maintaining three synchronized project documents:
+
+```text
+project.md  (editable source)
+├── Requirements          = spec view
+├── Design Decisions      = design view
+├── Execution Queue       = plan view
+└── Acceptance & Evidence = verification view
+        │
+        └── optional read-only views for external review
+```
+
+Enable `REQ-*`, `DEC-*`, `TASK-*`, and `ACC-*` IDs plus impact analysis only when a complex project has dependent stages, material interfaces or metrics, multiple owners, or high-impact decisions. Small tasks keep plain headings or no formal file at all.
 
 `creating-skills` is a conditional side path. Use it only when the project reveals a repeatable pattern that is valuable across future tasks, and only after a baseline behavior test shows what the unassisted agent gets wrong. The resulting Skill then becomes reusable guidance for the next project lifecycle.
 
@@ -113,8 +133,8 @@ The agent chooses the lowest level that can reliably close the task.
 | --- | --- | --- | --- |
 | **L0 — Direct execution** | The task is clear, small, reversible, and easy to verify. | Implement and report the result. | Usually 0.5–2 hours |
 | **L1 — Short plan** | The task has a few dependent steps but little uncertainty. | Goal, short plan, implementation, verification. | Usually 2–4 hours |
-| **L2 — Design + plan** | Requirements, architecture, data shape, or acceptance criteria need alignment. | Design note, implementation plan, execution, evidence. | Usually half a day–2 days |
-| **L3 — Full project loop** | The work is uncertain, high-impact, repeated, or likely to evolve. | Context, requirements, alternatives, design/SOP, milestones, validation, archive. | Days, split into milestones |
+| **L2 — Design + plan** | Requirements, architecture, data shape, or acceptance criteria need alignment. | One `project.md` with requirements, decisions, execution queue, and evidence. | Usually half a day–2 days |
+| **L3 — Full project loop** | The work is uncertain, high-impact, repeated, or likely to evolve. | One `project.md`, optional traceability IDs, milestones, validation, and archive. | Days, split into milestones |
 
 The agent should increase the level when assumptions are accumulating, failure is expensive, or the output will become a reusable operating process. It should reduce the level when the task is already bounded and the extra ceremony would not improve the result.
 
@@ -219,7 +239,7 @@ Completion claims require an appropriate check: tests, fixtures, representative 
 
 ### 6. Consolidate and archive
 
-At a natural checkpoint, the agent updates the current project summary, decisions, active SOP or plan, validation evidence, and next actions. Superseded drafts and raw logs are moved to a recoverable archive or marked historical. Useful current information is consolidated; redundant documents are not multiplied.
+At a natural checkpoint, the agent updates `project.md`'s current state, decisions, execution queue, validation evidence, and next actions. Superseded views and raw logs are moved to a recoverable archive or marked historical. Useful current information is consolidated; redundant documents are not multiplied.
 
 ### 7. Promote only stable patterns
 
@@ -246,7 +266,7 @@ For an approved multi-step project, the stages can be addressed directly when th
 ```text
 Use project-design for the decision-ready design.
 Use project-planning after the design is accepted.
-Use inline-project-execution to execute the current plan step by step.
+Use inline-project-execution to execute the current `Execution Queue` step by step.
 Use verification-and-archive after each meaningful phase or at closeout.
 ```
 
