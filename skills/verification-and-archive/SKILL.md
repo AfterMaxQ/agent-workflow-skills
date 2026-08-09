@@ -51,7 +51,7 @@ If evidence changes an assumption, return to `project-design` or `project-planni
 
 ## Archive gate
 
-Run the gate when a task or phase completes, a plan is replaced, a major requirement changes, or active artifacts exceed the project level budget.
+Run the gate when a task or phase completes, the execution queue or approach is replaced, a major requirement changes, or active artifacts exceed the project level budget.
 
 1. Identify the current goal, decision, execution queue, result, evidence, and open questions.
 2. Consolidate current truth in `project.md`; do not maintain parallel active design, plan, or verification files.

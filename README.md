@@ -1,6 +1,6 @@
 # agent-workflow-skills
 
-![Comic-style Skill relationship map showing how agent-workflow-skills connects adaptive-project-lifecycle and creating-skills](assets/skill-map.png)
+![Pencil-sketch Skill relationship map showing the adaptive project workflow and its reusable Skill path](assets/skill-map.png)
 
 Lightweight, adaptive workflows for AI-assisted project work.
 
@@ -107,7 +107,7 @@ The executor follows the current `Execution Queue` rather than inventing new ste
 
 ### One source, optional views
 
-The repository deliberately avoids maintaining three synchronized project documents:
+The repository deliberately avoids maintaining multiple synchronized project documents:
 
 ```text
 project.md  (editable source)
@@ -278,8 +278,8 @@ The core packages under `skills/` are:
 
 - `adaptive-project-lifecycle/` - entry point and router;
 - `project-design/` - design decision contract;
-- `project-planning/` - executable plan contract;
-- `inline-project-execution/` - plan-driven in-session execution;
+- `project-planning/` - executable queue contract;
+- `inline-project-execution/` - execution-queue-driven in-session execution;
 - `verification-and-archive/` - acceptance evidence and recoverable closeout;
 - `creating-skills/` - tested Skill promotion path.
 
@@ -289,6 +289,10 @@ skills/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
 │   └── references/
+├── project-design/
+├── project-planning/
+├── inline-project-execution/
+├── verification-and-archive/
 └── creating-skills/
     ├── SKILL.md
     ├── agents/openai.yaml

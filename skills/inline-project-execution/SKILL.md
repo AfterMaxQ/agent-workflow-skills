@@ -11,7 +11,7 @@ Execute the current `Execution Queue` in the current session, one inspectable st
 
 Use when an accepted `Execution Queue` in `project.md` or an equivalent short checklist exists and implementation is authorized. Use for code, data, agent, model, document, and configuration work that should be traceable to a prior decision.
 
-Do not use to invent an architecture, repair an unclear acceptance bar, or continue after the current plan conflicts with the design.
+Do not use to invent an architecture, repair an unclear acceptance bar, or continue after the current `Execution Queue` conflicts with `Design Decisions`.
 
 ## Source of truth
 
