@@ -37,6 +37,14 @@ Use one editable `project.md` for L2/L3 work. Populate only the sections justifi
 ### Non-goals
 ### Constraints and assumptions
 
+## Execution Boundary
+- Source isolation: current workspace / branch / worktree
+- Runtime isolation: none / separate output / separate namespace / separate environment
+- Baseline: commit, tag, or frozen snapshot
+- Allowed changes:
+- Rollback:
+- Cleanup:
+
 ## Requirements
 ### Requirement title
 - Source:

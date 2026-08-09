@@ -18,7 +18,7 @@ Do not use to invent an architecture, repair an unclear acceptance bar, or conti
 Read these before changing anything:
 
 1. latest user confirmation;
-2. current `project.md` for L2/L3 work, including its `Execution Queue`;
+2. current `project.md` for L2/L3 work, including its `Execution Boundary` and `Execution Queue`;
 3. explicit derived views, only as read-only snapshots;
 4. existing verification evidence and the working-tree state.
 
@@ -29,7 +29,13 @@ For L1 work, read the accepted short checklist. If `project.md` and a derived vi
 Repeat this loop for one plan step at a time:
 
 1. **Select:** identify the first incomplete step in `project.md`'s `Execution Queue` and restate its input, action, output, verification, failure behavior, and done condition.
-2. **Preflight:** inspect the relevant files, dependencies, fixtures, commands, and current diff. Confirm the step's prerequisites exist.
+2. **Preflight:** inspect the relevant files, dependencies, fixtures, commands, and current diff. Confirm the step's prerequisites exist. Before the first mutating step, and whenever the boundary changes, also:
+   - check whether the current workspace is clean; inspect existing changes before touching overlapping files and never reset or overwrite them;
+   - confirm the baseline commit, tag, or frozen snapshot and record it in the current project state;
+   - confirm whether the selected task requires a separate branch or worktree, and verify that the chosen source isolation is active;
+   - confirm experiment outputs use a separate destination and cannot overwrite baseline results;
+   - determine whether the step writes to a database, cache, queue, file store, service, or other external system and verify the selected runtime isolation;
+   - if any required isolation condition is not satisfied, mark the step `blocked` and stop before changing source code or writing external state.
 3. **Execute:** make the smallest changes needed for this step. Keep implementation details inside the selected design and task boundary.
 4. **Inspect:** read the changed files and actual command or runtime output. Check schema, types, paths, side effects, and diff scope.
 5. **Verify:** run the step's stated check and preserve the smallest useful evidence.
@@ -45,6 +51,7 @@ Do not batch several unverified steps just because they appear related. If the u
 - Design, interface, schema, or acceptance change: stop and return to `project-design`.
 - Task ordering or missing detail in the `Execution Queue`: stop and return to `project-planning`.
 - Environment or tool failure: record the exact observable error and separate it from code correctness.
+- Required source or runtime isolation is unavailable: mark the step `blocked`; do not silently fall back to the current workspace or a shared external destination.
 - Evidence contradicts an assumption: update the decision before continuing.
 
 Never hide a blocked step by substituting an unapproved fallback or by marking it complete. Do not create a parallel project document to avoid updating `project.md`.

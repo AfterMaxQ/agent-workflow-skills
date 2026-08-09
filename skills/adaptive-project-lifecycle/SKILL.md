@@ -20,6 +20,7 @@ Before acting, state the smallest useful intake summary:
 - important constraints and assumptions;
 - complexity level (`L0`-`L3`) and why;
 - standard/custom mode recommendation;
+- execution-boundary recommendation, including whether source or runtime isolation is needed;
 - whether a document or approval gate adds value.
 
 For a clear L0 task, keep this to a few lines and proceed.
@@ -89,6 +90,28 @@ If the user chooses a mode, follow it. Otherwise recommend:
 - **Customized** for novel, exploratory, unusual, or constraint-heavy work.
 
 Explain the recommendation in one or two sentences. The user may override it.
+
+## Choose execution boundary
+
+Resolve source and runtime isolation during requirement alignment, before accepting a design or execution queue. Treat the boundary as part of the plan, not as an implementation detail discovered after files have changed. Ask one question at a time when the answer can change the boundary; otherwise recommend the smallest boundary that protects the source, baseline evidence, and external state.
+
+Before any mutating execution, report:
+
+```text
+Execution boundary:
+- Source isolation: current workspace / branch / worktree
+- Runtime isolation: none / separate output / separate namespace / separate environment
+- Baseline: commit, tag, or frozen snapshot
+- Allowed changes:
+- Rollback:
+- Cleanup:
+```
+
+Choose the current workspace only for read-only work or a small, isolated, immediately reversible change with no parallel baseline and no external writes. Choose a branch when tracked source must change but one working copy is enough and the baseline is easy to restore. Choose a worktree when the task changes graph wiring, shared code, prompts, schemas, dependencies, or production-adjacent behavior; needs old and new versions side by side; starts from a dirty workspace; or has uncertain rollback.
+
+Runtime isolation is separate from source isolation. Use a separate output location for generated files, a separate namespace for databases, caches, or queues, and a separate environment when the experiment may affect production or business data. A worktree alone does not protect external systems.
+
+If a required boundary cannot be established, mark the work `blocked` before changing source code or writing external state. Do not silently downgrade a worktree to the current workspace or reuse a production destination.
 
 ## Compare solution tiers
 

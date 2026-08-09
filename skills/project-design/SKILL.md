@@ -24,6 +24,7 @@ The design content belongs in the `Design Decisions` section of `project.md`, al
 
 ## Current State
 ## Goal and Scope
+## Execution Boundary
 ## Requirements
 ## Options
 ### Minimum experiment
@@ -57,6 +58,7 @@ Never accept direct edits to a derived view as the current design.
 5. For every option state AI execution time, first useful evidence time, runnable-result time, acceptance-bar time, quality expectation, cost, risks, fit, and upgrade path. Use `0.5h` below four hours, hours or half-days for sub-day work, and milestones for longer work.
 6. Include acceptance scenarios in `project.md` that name the input, expected result, and observable check.
 7. Include rollback or containment for changes that could affect existing behavior.
+8. Record the selected source and runtime isolation, baseline, allowed changes, rollback, and cleanup in `project.md` before handing off to planning.
 
 ## First-principles check
 
