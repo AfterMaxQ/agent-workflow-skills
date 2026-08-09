@@ -24,6 +24,30 @@ The skills in this repository are designed to keep the loop closed:
 
 This is a practical operating layer for work involving code, data, documents, images, agents, models, experiments, and analysis. It is intentionally domain-neutral so that domain-specific Skills can be added later without making the core workflow heavy.
 
+## Installation
+
+Clone the repository, then install the packages under `skills/` into the Agent's Skill directory. The installer uses only the Python standard library and works on Windows, macOS, and Linux.
+
+```bash
+git clone https://github.com/AfterMaxQ/agent-workflow-skills.git
+cd agent-workflow-skills
+
+# Preview the target and all packages without changing the filesystem.
+python install.py --target auto --dry-run
+
+# Install all packages into a known runtime target.
+python install.py --target codex
+python install.py --target claude
+python install.py --target agents
+
+# For a runtime without a universal default path, pass its Skill directory.
+python install.py --destination /path/to/agent/skills
+```
+
+On Windows PowerShell, use `python .\install.py ...`; on macOS or Linux, use `python3 install.py ...` when `python` is not mapped to Python 3. Use `--skill project-design --skill project-planning` to install selected packages, `--mode link` for a development checkout, and `--replace` only after reviewing existing same-named packages. `--target qwen` uses `QWEN_SKILLS_DIR` or `QWEN_HOME`; otherwise pass `--destination` explicitly.
+
+The repository root is not itself a Skill directory. The installer copies or links each child package that contains `SKILL.md`, so an Agent can discover the installed packages without depending on nested repository layout.
+
 ## Included Skills
 
 ### `adaptive-project-lifecycle`
@@ -260,6 +284,8 @@ The core packages under `skills/` are:
 - `creating-skills/` - tested Skill promotion path.
 
 ```text
+install.py
+
 skills/
 ├── adaptive-project-lifecycle/
 │   ├── SKILL.md

@@ -21,3 +21,7 @@ artifacts/
 
 # Superpowers scratch state
 .superpowers/sdd/
+
+# Python installer cache
+__pycache__/
+*.py[cod]
