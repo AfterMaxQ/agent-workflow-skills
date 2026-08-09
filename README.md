@@ -65,31 +65,7 @@ This prevents one-off project notes, speculative prompts, or untested preference
 
 ## How the Skills relate
 
-The image above is the quick mental model for the collection:
-
-```text
-Any task or project
-        |
-        v
-adaptive-project-lifecycle
-  context -> complexity -> route
-                    |
-       +------------+-------------+
-       |                          |
-       v                          v
- project-design -> project-planning -> inline-project-execution
-                                              |
-                                              v
-                                    verification-and-archive
-                                              |
-                    stable, repeated, evidence-backed pattern
-                                              v
-creating-skills
-  baseline (RED) -> smallest useful Skill (GREEN) -> refactor -> promote
-        |
-        | reusable guidance
-        +----------------------> future project tasks
-```
+The image above is the quick mental model for the collection. Read it from left to right: the lifecycle router chooses the lightest reliable path, the stage Skills execute and verify the work, and stable evidence-backed patterns flow into `creating-skills` before returning as reusable guidance for future tasks.
 
 `adaptive-project-lifecycle` is the default entry point. It decides how much process a task needs and routes L2/L3 work through the focused stage Skills. Most work stops after execution and verification; only stable reusable patterns continue to `creating-skills`.
 
