@@ -30,19 +30,20 @@ For a clear L0 task, keep this to a few lines and proceed.
 
 | Level | Use when | Default action |
 |---|---|---|
-| L0 | Clear, small, reversible, directly verifiable | Execute; report evidence |
-| L1 | A few steps, known approach | Short plan/checklist; execute |
+| L0 | Clear, small, reversible, directly verifiable | Execute; close in the final response |
+| L1 | A few steps, known approach | One short checklist; execute and close in that artifact |
 | L2 | Tradeoffs, experiments, or dependent stages | Design + plan + verification criteria; review before execution unless the user authorized direct execution |
 | L3 | Cross-module/system, long-lived, high-impact, or highly uncertain | Full specification, design, tasks, verification, and phase archive |
 
-Do not create formal documents for L0. Do not ask questions whose answers cannot change the work. If the user explicitly asks for detailed brainstorming, use the detailed path even when the task appears small.
+Do not create formal documents for L0. Do not ask questions whose answers cannot change the work. If the user explicitly asks for detailed brainstorming, use the detailed path even when the task appears small. A detailed request or missing certainty can raise the level; do not raise it merely because a document template exists.
 
 ## Stage routing
 
 Keep this Skill as the entry point and route stage work to the smallest matching Skill:
 
-- L0: execute directly; use `verification-and-archive` only when the result needs a formal closeout.
+- L0: execute directly; close in the final response with `Result`, `Acceptance`, `Evidence`, and `Known limitations`. Usually do not archive it.
 - L1: create a short checklist, then use `inline-project-execution` when step-by-step evidence matters.
+- L1 closeout: update the same checklist with the result and evidence; archive it only when it has historical reuse value.
 - L2/L3 without an accepted design: **REQUIRED NEXT SKILL:** use `project-design`.
 - An accepted design without an executable plan: **REQUIRED NEXT SKILL:** use `project-planning`.
 - An accepted plan ready for implementation: **REQUIRED NEXT SKILL:** use `inline-project-execution`.
@@ -56,11 +57,13 @@ Do not route this lifecycle to Superpowers or another external execution-plannin
 
 Choose artifacts before choosing stage depth:
 
-- L0: no formal project file unless the task itself produces an artifact.
+- L0: no formal project file unless the task itself produces an output artifact.
 - L1: one short `task.md` or checklist when a few steps need tracking.
 - L2/L3: one editable `project.md` containing current state, requirements, design decisions, execution queue, acceptance evidence, and open questions.
 
-For L2/L3, `project.md` is the only editable source of project truth. Requirements, design decisions, execution tasks, and acceptance evidence are sections in that file. Do not create or maintain parallel active project documents.
+For L2/L3, resolve `project.md` in this order: use an existing `project.md` at the current project root; in a shared workspace use or create `projects/<project-id>/project.md`; otherwise identify and report the project root before creating it. If multiple plausible candidates exist, stop with a source-of-truth conflict. The public Skill repository is not the default home for private project records.
+
+`project.md` is the only editable source of project truth. Requirements, design decisions, execution tasks, and acceptance evidence are sections in that file. Do not create or maintain parallel active project documents.
 
 Create a separate read-only view only when the user or an external consumer explicitly needs a readable snapshot. Mark it as derived; apply changes to `project.md`, then regenerate the view.
 
@@ -114,6 +117,8 @@ Runtime isolation is separate from source isolation. Use a separate output locat
 
 If a required boundary cannot be established, mark the work `blocked` before changing source code or writing external state. Do not silently downgrade a worktree to the current workspace or reuse a production destination.
 
+For L1 work, use the same boundary fields in the short checklist when the task mutates source or runtime state. For read-only work, record `not applicable` for source isolation, runtime isolation, and baseline.
+
 ## Compare solution tiers
 
 For L1+ work with meaningful design choice, offer:
@@ -141,7 +146,7 @@ For L2/L3 work, or whenever the user asks, answer briefly:
 - Does each node or stage have one clear responsibility?
 - Can a smaller experiment test the central assumption first?
 - Is each stage output the real input needed by the next stage?
-- Can the acceptance check locate failure at the data, model, prompt, workflow, or metric layer?
+- Can the acceptance check locate failure using the canonical taxonomy: `input/data`, `model capability`, `prompt/schema`, `stage responsibility`, `workflow logic`, `metric/acceptance definition`, `tool/dependency/environment`, or `incomplete evidence`?
 
 Use this to change the plan when needed. Do not produce a long philosophical essay.
 
@@ -151,7 +156,7 @@ Use this to change the plan when needed. Do not produce a long philosophical ess
 2. If an accepted execution queue exists in `project.md`, hand implementation to `inline-project-execution`; do not duplicate its step loop here.
 3. Execute or supervise the selected plan in small checkpoints.
 4. After each meaningful step, inspect the output and keep the smallest useful evidence.
-5. Classify failures as input/data quality, model capability, prompt/schema, node responsibility, workflow logic, metric, tool, or environment problems.
+5. Classify failures using the canonical taxonomy in [sop-format.md](references/sop-format.md): `input/data`, `model capability`, `prompt/schema`, `stage responsibility`, `workflow logic`, `metric/acceptance definition`, `tool/dependency/environment`, or `incomplete evidence`.
 6. If evidence changes the assumptions, update `project.md`'s execution queue or return to the design decision instead of patching blindly.
 7. Verify the result with tests, metrics, sample comparisons, file checks, or execution output. Generated code or a finished plan is not completion evidence.
 
@@ -163,7 +168,7 @@ If the user authorized direct execution, do not add an unnecessary approval paus
 
 ## Archive and close
 
-Run the archive gate when a task or phase completes, the execution queue is replaced, a major requirement changes, active artifacts exceed the level budget, or historical run logs begin to obscure current state. Follow [artifact-policy.md](references/artifact-policy.md).
+Run the archive gate for L2/L3 when a phase completes, the execution queue is replaced, a major requirement changes, active artifacts exceed the level budget, or historical run logs begin to obscure current state. Do not archive every L0/L1 task; follow the closeout rules in [artifact-policy.md](references/artifact-policy.md).
 
 At close, report:
 

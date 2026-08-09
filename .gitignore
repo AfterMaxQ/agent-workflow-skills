@@ -13,6 +13,8 @@ local/
 *.key
 
 # Project and runtime material
+# This public Skill repository intentionally ignores private runtime projects and raw evidence.
+# A project that needs versioned project.md should keep it in the actual project repository.
 projects/
 runs/
 data/

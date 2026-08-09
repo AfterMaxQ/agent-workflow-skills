@@ -15,30 +15,11 @@ Do not create a formal design for a clear L0 task or an unchanged design that al
 
 ## Required output
 
-For L2/L3 work, create or update one current `project.md` in the active project area. `project.md` is the only editable source of project truth. Do not create duplicate active project documents.
+For L2/L3 work, create or update one current `project.md` in the resolved project location. `project.md` is the only editable source of project truth. Do not create duplicate active project documents.
 
-The design content belongs in the `Design Decisions` section of `project.md`, alongside the requirements it answers and the acceptance evidence it must support. The active file should contain these sections as needed:
+Use the required-section matrix and canonical template in [sop-format.md](../adaptive-project-lifecycle/references/sop-format.md). The minimum L2/L3 contract requires `Current State`, `Goal and Scope`, `Requirements`, `Design Decisions`, `Execution Queue`, `Acceptance and Evidence`, and `First-Principles Check`. Add `Options` only when material alternatives exist; add `Risks and Rollback` for existing-behavior, external-system, or production-adjacent changes; add `Execution Boundary` for mutating work or external writes. Do not create a separate design file just to hold these sections.
 
-```markdown
-# Project or change name
-
-## Current State
-## Goal and Scope
-## Execution Boundary
-## Requirements
-## Options
-### Minimum experiment
-### Balanced
-### Complex
-## Design Decisions
-## First-Principles Check
-## Risks and Rollback
-## Execution Queue
-## Acceptance and Evidence
-## Open Questions
-```
-
-Keep option comparisons in the `Options` section and the selected decision in `Design Decisions`; do not create a separate design file just to hold them. For L1 work, use the short task format and do not create `project.md` unless the project has crossed into L2/L3.
+For L1 work, use the short task format, including its optional execution-boundary fields, and do not create `project.md` unless the project has crossed into L2/L3.
 
 If a user or external reviewer explicitly needs a standalone design view, generate a clearly labeled read-only snapshot from `project.md` at the requested destination and include:
 
@@ -54,11 +35,11 @@ Never accept direct edits to a derived view as the current design.
 1. Separate user-provided facts, observed facts, assumptions, and unknowns inside `project.md`.
 2. State the business outcome before discussing implementation details.
 3. Make non-goals explicit so the scope cannot silently expand.
-4. Compare the minimum experiment, balanced, and complex options when there is a material choice.
+4. Compare the minimum experiment, balanced, and complex options when there is a material choice; otherwise record why no material alternative exists.
 5. For every option state AI execution time, first useful evidence time, runnable-result time, acceptance-bar time, quality expectation, cost, risks, fit, and upgrade path. Use `0.5h` below four hours, hours or half-days for sub-day work, and milestones for longer work.
 6. Include acceptance scenarios in `project.md` that name the input, expected result, and observable check.
-7. Include rollback or containment for changes that could affect existing behavior.
-8. Record the selected source and runtime isolation, baseline, allowed changes, rollback, and cleanup in `project.md` before handing off to planning.
+7. Include `Risks and Rollback` when the change can affect existing behavior, external systems, or production-adjacent resources.
+8. Record source isolation, runtime isolation, baseline, allowed changes, rollback, and cleanup before handing off mutating work to planning. For read-only work, record `not applicable`.
 
 ## First-principles check
 
@@ -69,7 +50,7 @@ Answer briefly:
 - Does each stage have one clear responsibility?
 - Can a smaller experiment test the central assumption first?
 - Is each stage output the real input required by the next stage?
-- Can the acceptance check locate failure at the data, model, prompt/schema, workflow, or metric layer?
+- Can the acceptance check locate failure using the canonical taxonomy: `input/data`, `model capability`, `prompt/schema`, `stage responsibility`, `workflow logic`, `metric/acceptance definition`, `tool/dependency/environment`, or `incomplete evidence`?
 
 Change the selected approach when this check exposes unnecessary complexity or an untestable assumption.
 

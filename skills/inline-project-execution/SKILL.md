@@ -39,7 +39,7 @@ Repeat this loop for one plan step at a time:
 3. **Execute:** make the smallest changes needed for this step. Keep implementation details inside the selected design and task boundary.
 4. **Inspect:** read the changed files and actual command or runtime output. Check schema, types, paths, side effects, and diff scope.
 5. **Verify:** run the step's stated check and preserve the smallest useful evidence.
-6. **Record:** mark the step pass, partial, blocked, or fail in `project.md` and record the smallest useful evidence under `Acceptance and Evidence`. State assumptions changed during execution.
+6. **Record:** update the task status and verification status separately using the canonical state contract in [sop-format.md](../adaptive-project-lifecycle/references/sop-format.md). Record the smallest useful evidence under `Acceptance and Evidence`, and state assumptions changed during execution.
 7. **Continue:** move to the next step only when the done condition is met.
 
 Do not batch several unverified steps just because they appear related. If the user authorized direct execution, skip an unnecessary approval pause but still disclose the approach, material assumptions, and verification method.
@@ -50,7 +50,7 @@ Do not batch several unverified steps just because they appear related. If the u
 - Implementation defect contained within the current task: fix it, then re-run the step check.
 - Design, interface, schema, or acceptance change: stop and return to `project-design`.
 - Task ordering or missing detail in the `Execution Queue`: stop and return to `project-planning`.
-- Environment or tool failure: record the exact observable error and separate it from code correctness.
+- Environment or tool failure: classify it as `tool/dependency/environment`, record the exact observable error, and separate it from code correctness.
 - Required source or runtime isolation is unavailable: mark the step `blocked`; do not silently fall back to the current workspace or a shared external destination.
 - Evidence contradicts an assumption: update the decision before continuing.
 
@@ -62,13 +62,14 @@ After each meaningful step, report:
 
 ```text
 Step: <number and name>
-Status: pass / partial / blocked / fail
+Task status: todo / doing / blocked / needs-review / done
+Verification: pending / pass / partial / fail
 Changed: <files or systems>
 Evidence: <command, test, metric, sample, or output>
 Next: <next step or return decision>
 ```
 
-Completion requires acceptance evidence linked to the current `Execution Queue` in `project.md`, not merely a changed file, generated output, or a successful command unrelated to the acceptance bar.
+Completion requires acceptance evidence linked to the current `Execution Queue` in `project.md`, not merely a changed file, generated output, or a successful command unrelated to the acceptance bar. A task may become `done` only after verification is `pass`, or after the user explicitly accepts `partial` with limitations and remaining work recorded.
 
 ## Common mistakes
 

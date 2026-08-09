@@ -11,11 +11,20 @@ Use project artifacts to preserve current truth and verification evidence, not t
 | L2 | One editable `project.md`; optional `runs/` for raw experiment evidence |
 | L3 | One editable `project.md`; optional `runs/`, milestone summaries, and recoverable archive |
 
-Do not create active editable copies beside `project.md`. Do not create multiple active versions of the same project artifact. Put rejected or superseded material in the archive.
+L0 closes in the final response with `Result`, `Acceptance`, `Evidence`, and `Known limitations`; it normally has no archive. L1 closes in its one checklist or `task.md`; archive it only when the result has historical reuse value. L2/L3 use the project closeout and archive gates below.
+
+Do not create active editable copies beside `project.md`. Do not create multiple active versions of the same project artifact. Put rejected or superseded material in the archive only when it is worth retaining.
 
 ## Single source and views
 
-For L2/L3 work, `project.md` is the only editable source of project truth. It contains, as needed:
+For L2/L3 work, resolve the file in this order:
+
+1. use `project.md` at the current project root when it exists;
+2. in a shared workspace with a designated `projects/` directory, use or create `projects/<project-id>/project.md`;
+3. otherwise identify and report the project root before creating `project.md`;
+4. if multiple plausible candidates exist, stop with a source-of-truth conflict.
+
+`project.md` is the only editable source of project truth. It contains, as needed:
 
 - current state, goal, scope, constraints, and open questions;
 - `Requirements` (the spec view);
@@ -24,7 +33,7 @@ For L2/L3 work, `project.md` is the only editable source of project truth. It co
 - `Acceptance and Evidence` (the verification view);
 - links to raw evidence and archived milestones.
 
-Spec, design, plan, and verification are section names, not default filenames. If a separate document is required for a review or external handoff, generate it under `views/` or the explicitly requested destination and mark it:
+Spec, design, plan, and verification are section names or read-only views, not default editable filenames. If a separate document is required for a review or external handoff, generate it under `views/` or the explicitly requested destination and mark it:
 
 ```markdown
 > Derived read-only view from `project.md`.
@@ -56,6 +65,8 @@ projects/<project-id>/
 
 Keep `project.md` bounded: preserve current truth, the active decision, the next executable action, acceptance status, and links to evidence. Do not paste the full conversation or large raw outputs into it.
 
+The layout above is illustrative. A dedicated project workspace may keep `project.md` at its root; use the resolution order above when both forms are possible.
+
 ## Change-impact rule
 
 When a requirement, decision, task, or acceptance condition changes:
@@ -70,7 +81,7 @@ Do not edit a derived view directly and do not mechanically rewrite every sectio
 
 ## Archive gate
 
-Run it after completion, a phase change, a replaced approach, a major requirement change, or when active evidence exceeds the level budget.
+Run it for L2/L3 after completion, a phase change, a replaced approach, a major requirement change, or when active evidence exceeds the level budget. Do not invoke it for every L0/L1 task; use the closeout rules above unless the user needs historical retention.
 
 1. Identify the current goal, decisions, active tasks, result, evidence, and open questions.
 2. Consolidate current truth into `project.md`; do not maintain parallel active project documents.
@@ -83,4 +94,4 @@ Archive means a recoverable move. Do not permanently delete user content as part
 
 ## Privacy
 
-Keep personal work profiles, private project data, internal URLs, credentials, and raw business artifacts outside a public Skill repository. Use ignored local files for local context.
+Keep personal work profiles, private project data, internal URLs, credentials, and raw business artifacts outside a public Skill repository. In this repository, `projects/`, `runs/`, `data/`, and `artifacts/` are intentionally ignored runtime material. Version a project record in the actual project repository when it needs to be tracked.

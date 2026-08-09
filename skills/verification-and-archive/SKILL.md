@@ -15,11 +15,11 @@ Do not use to certify work from file existence, a generated answer, or one unrel
 
 ## Read before closing
 
-Read the latest user confirmation, current `project.md`, any explicit derived views as read-only snapshots, step evidence, and the working-tree or runtime state. For L1 work, read the accepted short checklist. If a derived view conflicts with `project.md`, use `project.md` before judging completion.
+Read the latest user confirmation, the artifact for the selected level, step evidence, and the working-tree or runtime state. For L0, use the task context and final-response closeout fields; do not require `project.md`. For L1, read the accepted short checklist. For L2/L3, read the current `project.md` and any explicit derived views as read-only snapshots. If a derived view conflicts with `project.md`, use `project.md` before judging completion.
 
 ## Acceptance result
 
-Update the `Acceptance and Evidence` section in the current `project.md` using this shape:
+For L0, report the result directly using `Result`, `Acceptance`, `Evidence`, and `Known limitations`. For L1, update the existing checklist or `task.md` with the result and evidence. For L2/L3, update the `Acceptance and Evidence` section in the current `project.md` using this shape:
 
 ```markdown
 ### Acceptance result
@@ -32,26 +32,28 @@ Update the `Acceptance and Evidence` section in the current `project.md` using t
 
 Evidence must point to an observable check such as a test result, metric, representative comparison, schema check, file check, visual inspection, or execution output. State which acceptance scenario each piece of evidence supports.
 
-If the user or an external consumer explicitly requests a standalone closeout, generate a clearly labeled read-only view from `project.md` at the requested destination. Never use that view as the editable acceptance record.
+If the user or an external consumer explicitly requests a standalone closeout for L2/L3, generate a clearly labeled read-only view from `project.md` at the requested destination. For L0/L1, render the closeout from the final response or the accepted checklist. Never use a view as the editable acceptance record.
 
 ## Failure classification
 
-Classify before proposing a fix:
+Classify before proposing a fix using the canonical taxonomy in [sop-format.md](../adaptive-project-lifecycle/references/sop-format.md):
 
-- input or data quality;
-- model capability;
-- prompt or schema;
-- node or stage responsibility;
-- workflow logic;
-- metric or acceptance definition;
-- tool, dependency, or environment;
-- incomplete evidence.
+1. `input/data`
+2. `model capability`
+3. `prompt/schema`
+4. `stage responsibility`
+5. `workflow logic`
+6. `metric/acceptance definition`
+7. `tool/dependency/environment`
+8. `incomplete evidence`
+
+Classify the earliest layer supported by the evidence. Record contributing classes when more than one layer is involved.
 
 If evidence changes an assumption, return to `project-design` or `project-planning` instead of masking the change with a patch.
 
 ## Archive gate
 
-Run the gate when a task or phase completes, the execution queue or approach is replaced, a major requirement changes, or active artifacts exceed the project level budget.
+Run the gate for L2/L3 when a phase completes, the execution queue or approach is replaced, a major requirement changes, or active artifacts exceed the project level budget. Do not archive every L0/L1 task; retain a short artifact only when it has historical reuse value.
 
 1. Identify the current goal, decision, execution queue, result, evidence, and open questions.
 2. Consolidate current truth in `project.md`; do not maintain parallel active project documents.
@@ -78,6 +80,13 @@ Known gaps: <what remains uncertain>
 Changed assets: <files or systems>
 Next action: <owner and action, or none>
 Promotion candidate: yes / no / not yet
+```
+
+Keep task progress separate from verification quality when a task artifact exists:
+
+```text
+Task status: done
+Verification: pass
 ```
 
 ## Common mistakes

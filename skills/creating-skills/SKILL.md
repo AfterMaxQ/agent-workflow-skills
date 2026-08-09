@@ -38,7 +38,7 @@ Do not infer that a Skill is needed from a successful example alone. A useful te
 
 ### 3. GREEN: write the smallest Skill
 
-Initialize new packages with the bundled Skill Creator initializer. Use lowercase hyphenated names and only the required frontmatter fields unless an optional field is necessary.
+Initialize new packages with the runtime's Skill Creator initializer when it is available. Use lowercase hyphenated names and only the required frontmatter fields unless an optional field is necessary. If the runtime does not provide an initializer, create the package folder with `SKILL.md`, required frontmatter, and only the resources the Skill needs; then run the repository validator. Do not invent a runtime-specific path.
 
 Write the description for discovery: start with `Use when...`, include concrete triggers, and do not summarize the full workflow in the description.
 
@@ -46,7 +46,7 @@ Keep `SKILL.md` under 500 lines and move heavy or conditional material to one-le
 
 ### 4. REFACTOR: validate and forward-test
 
-Run the package validator. Re-run the baseline scenarios with the Skill loaded, then test paraphrased and unrelated requests for under-triggering and over-triggering. Patch only observed gaps. Keep private raw reports outside the public repository.
+Run the runtime package validator when available. In this repository, the portable fallback is `python scripts/validate_skills.py`; it checks deterministic package invariants but does not replace behavior testing. Re-run the baseline scenarios with the Skill loaded, then test paraphrased and unrelated requests for under-triggering and over-triggering. Patch only observed gaps. Keep private raw reports outside the public repository.
 
 Before replacing or publishing an existing Skill, show the changed scope and verification evidence to the user. User confirmation is required for the promotion or replacement decision.
 

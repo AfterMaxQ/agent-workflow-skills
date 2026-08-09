@@ -27,17 +27,11 @@ If these conflict, stop and report the conflict. Do not silently choose a side.
 
 ## Required output
 
-For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidence` sections in the current `project.md`. Do not create or maintain a parallel active project document beside `project.md`.
+For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidence` sections in the current `project.md`. Use the required-section matrix and state contract in [sop-format.md](../adaptive-project-lifecycle/references/sop-format.md). Do not create or maintain a parallel active project document beside `project.md`.
+
+Each queue item must use this contract:
 
 ```markdown
-# Project or change name
-
-## Current State
-## Goal and Scope
-## Requirements
-## Design Decisions
-## Execution Queue
-
 ### Task title
 
 - Related decisions:
@@ -49,17 +43,13 @@ For L2/L3 work, update the `Execution Queue` and related `Acceptance and Evidenc
 - If it fails:
 - Done when:
 - Estimated AI execution time:
-- Status: todo / doing / blocked / done
-
-## Execution Checkpoints
-## Stop or Return Conditions
-## Acceptance and Evidence
-## Open Questions
+- Task status: todo / doing / blocked / needs-review / done
+- Verification status: pending / pass / partial / fail
 ```
 
 The `Execution Queue` is the execution view. If the user or an external consumer explicitly requests a standalone view, generate a clearly labeled read-only snapshot from `project.md`. Apply any requested change to `project.md` first.
 
-For L1 work, keep using one short checklist; do not create `project.md` only to satisfy this Skill.
+For L1 work, keep using one short checklist with the short-task format, including the execution-boundary fields when the task mutates source or runtime state. Do not create `project.md` only to satisfy this Skill.
 
 ## Step rules
 
@@ -71,6 +61,7 @@ For L1 work, keep using one short checklist; do not create `project.md` only to 
 - Replace placeholders with a concrete action or an explicit open question.
 - Keep implementation details subordinate to the accepted design in `project.md`; do not redesign silently.
 - Split work longer than a few days into milestones with independent evidence.
+- Set a task to `done` only when its verification is `pass`, or when the user explicitly accepts `partial` with limitations recorded. Use `blocked` for missing prerequisites and `needs-review` for changed scope, design, interface, schema, or acceptance.
 
 ## Handoff to execution
 

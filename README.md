@@ -93,7 +93,7 @@ This prevents one-off project notes, speculative prompts, or untested preference
 
 ## How the Skills relate
 
-The image above is the quick mental model for the collection. Read it from left to right: the lifecycle router chooses the lightest reliable path, the stage Skills execute and verify the work, and stable evidence-backed patterns flow into `creating-skills` before returning as reusable guidance for future tasks.
+The image above is the quick mental model for the collection. It shows the typical L2/L3 path: L0/L1 work may use a direct or checklist shortcut, bootstrapping is a first-use support path, and `creating-skills` is a conditional promotion path. Read it from left to right: the lifecycle router chooses the lightest reliable path, the stage Skills execute and verify the work, and stable evidence-backed patterns flow into `creating-skills` before returning as reusable guidance for future tasks.
 
 `adaptive-project-lifecycle` is the default entry point. It decides how much process a task needs and routes L2/L3 work through the focused stage Skills. Most work stops after execution and verification; only stable reusable patterns continue to `creating-skills`.
 
@@ -106,6 +106,8 @@ project.md#Acceptance-and-Evidence
 ```
 
 For L2/L3 work, `project.md` is the only editable source of truth. `Requirements`, `Design Decisions`, `Execution Queue`, and `Acceptance and Evidence` are sections in that file. An independent read-only view is generated only when a user or external reviewer needs one, and it must point back to `project.md`.
+
+Use an existing `project.md` at the current project root first. In a shared workspace, use or create `projects/<project-id>/project.md`; if the location is ambiguous or multiple candidates exist, stop and resolve the source-of-truth conflict. The public Skill repository's ignored runtime directories are not a substitute for the actual project repository.
 
 The executor follows the current `Execution Queue` rather than inventing new steps. If the project state and a derived view conflict, `project.md` wins. Execution stops when a change affects scope, interfaces, architecture, or the acceptance bar.
 
@@ -140,7 +142,7 @@ The agent chooses the lowest level that can reliably close the task.
 | **L2 — Design + plan** | Requirements, architecture, data shape, or acceptance criteria need alignment. | One `project.md` with requirements, decisions, execution queue, and evidence. | Usually half a day–2 days |
 | **L3 — Full project loop** | The work is uncertain, high-impact, repeated, or likely to evolve. | One `project.md`, optional traceability IDs, milestones, validation, and archive. | Days, split into milestones |
 
-The agent should increase the level when assumptions are accumulating, failure is expensive, or the output will become a reusable operating process. It should reduce the level when the task is already bounded and the extra ceremony would not improve the result.
+L0 closes directly in the final response with `Result`, `Acceptance`, `Evidence`, and `Known limitations`, and usually has no archive. L1 closes in its one short checklist or `task.md`; archive it only when it has historical reuse value. The agent should increase the level when assumptions are accumulating, failure is expensive, or the output will become a reusable operating process. It should reduce the level when the task is already bounded and the extra ceremony would not improve the result.
 
 ### Standard mode versus customized mode
 
@@ -233,17 +235,20 @@ Implementation is broken into steps that can be inspected independently. The age
 
 ### 5. Verify with evidence
 
-Completion claims require an appropriate check: tests, fixtures, representative examples, structured comparisons, schema validation, visual inspection, or an explicit manual review. Failures are classified before fixes are proposed:
+Completion claims require an appropriate check: tests, fixtures, representative examples, structured comparisons, schema validation, visual inspection, or an explicit manual review. Failures are classified before fixes are proposed using the canonical taxonomy:
 
-- implementation defect;
-- data or fixture problem;
-- environment or dependency problem;
-- requirement or acceptance ambiguity;
-- model, prompt, or evaluation limitation.
+- `input/data`;
+- `model capability`;
+- `prompt/schema`;
+- `stage responsibility`;
+- `workflow logic`;
+- `metric/acceptance definition`;
+- `tool/dependency/environment`;
+- `incomplete evidence`.
 
 ### 6. Consolidate and archive
 
-At a natural checkpoint, the agent updates `project.md`'s current state, decisions, execution queue, validation evidence, and next actions. Superseded views and raw logs are moved to a recoverable archive or marked historical. Useful current information is consolidated; redundant documents are not multiplied.
+At a natural checkpoint, the agent updates the selected level's artifact: the final response for L0, the one checklist for L1, or `project.md` for L2/L3. Superseded views and raw logs are moved to a recoverable archive or marked historical only when retaining them has value. Useful current information is consolidated; redundant documents are not multiplied.
 
 ### 7. Promote only stable patterns
 
@@ -305,9 +310,16 @@ skills/
     ├── agents/openai.yaml
     └── references/
 
+scripts/
+└── validate_skills.py
+
 assets/
 └── skill-map.png
 ```
+
+## Skill development checks
+
+Run `python scripts/validate_skills.py` from the repository root for deterministic package, link, metadata, line-count, and privacy checks. Behavior tests still use the RED/GREEN/REFACTOR scenarios in `creating-skills`; the script does not replace realistic behavior testing.
 
 ## Privacy and repository boundary
 
