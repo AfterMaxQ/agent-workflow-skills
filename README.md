@@ -233,16 +233,7 @@ skills/
 
 assets/
 └── skill-map.png
-
-docs/superpowers/
-├── specs/
-└── plans/
-
-tests/
-└── skill-behavior-scenarios.md
 ```
-
-The `docs/superpowers` and `tests` content records the public design and behavior checks for this collection. It is not required for every individual Skill consumer.
 
 ## Privacy and repository boundary
 
