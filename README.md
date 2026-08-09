@@ -74,6 +74,10 @@ The lifecycle router hands work to these focused Skills when the task needs more
 - `inline-project-execution`: reads the current execution queue and executes one verified step at a time in the current session;
 - `verification-and-archive`: checks acceptance evidence, updates `project.md`, classifies gaps, and consolidates current project state.
 
+### `bootstrapping-project-instructions`
+
+The first-use support Skill. It creates one concise, framework-appropriate project instruction file only when no applicable `AGENTS.md`, `CLAUDE.md`, or `QWEN.md` exists.
+
 ### `creating-skills`
 
 The Skill-authoring workflow. It is used when a user explicitly asks for a Skill or confirms that a repeated project pattern is ready to be packaged.
@@ -295,6 +299,7 @@ skills/
 ├── project-planning/
 ├── inline-project-execution/
 ├── verification-and-archive/
+├── bootstrapping-project-instructions/
 └── creating-skills/
     ├── SKILL.md
     ├── agents/openai.yaml

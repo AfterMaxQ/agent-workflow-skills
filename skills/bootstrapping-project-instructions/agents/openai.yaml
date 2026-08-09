@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bootstrap Project Instructions"
+  short_description: "Create concise project instructions for the active Agent"
+  default_prompt: "Use $bootstrapping-project-instructions when a project lacks applicable instruction files or needs a concise instruction baseline."

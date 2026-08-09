@@ -10,9 +10,10 @@ Choose the lightest process that can produce a trustworthy result. Keep small, c
 ## Start
 
 1. Read the current workspace instructions and only the files relevant to the request.
-2. On first use in a project, follow [project-context-bootstrap.md](references/project-context-bootstrap.md). Read an existing current context file before exploring again.
-3. If an ignored local work profile exists, read it for stable preferences. Never invent or publish personal context.
-4. Decide whether the request is sufficiently specified. Ask one question at a time only when an unknown can change the plan.
+2. On first use in a project, check for an applicable `AGENTS.md`, `AGENT.md`, `CLAUDE.md`, or `QWEN.md`. If none exists, and the task is not read-only or temporary and the user has not prohibited project-file changes, **REQUIRED SUB-SKILL:** use `bootstrapping-project-instructions` to create one concise framework-appropriate file. Do not create duplicates.
+3. On first use in a project, follow [project-context-bootstrap.md](references/project-context-bootstrap.md). Read an existing current context file before exploring again.
+4. If an ignored local work profile exists, read it for stable preferences. Never invent or publish personal context.
+5. Decide whether the request is sufficiently specified. Ask one question at a time only when an unknown can change the plan.
 
 Before acting, state the smallest useful intake summary:
 
