@@ -1,0 +1,23 @@
+# Local and private context
+*.local.md
+*.local.yaml
+*.local.yml
+private/
+local/
+.secrets/
+
+# Credentials and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Project and runtime material
+projects/
+runs/
+data/
+artifacts/
+*.log
+
+# Superpowers scratch state
+.superpowers/sdd/
