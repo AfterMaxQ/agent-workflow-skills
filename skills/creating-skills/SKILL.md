@@ -32,6 +32,8 @@ If the pattern is one-off, unstable, dependent on private facts, or already cove
 
 Write generic pressure scenarios before writing the guidance. Run them in fresh contexts without the new Skill when possible. Record the natural failures, omissions, and rationalizations.
 
+**Hard gate:** Do not write or output a completed `SKILL.md`, a finished Skill package, a frontmatter block, or a full guidance code block before observing a baseline failure. Before RED, provide only the candidate boundary, test scenarios, and validation plan. If the user asks for an immediate draft, do not provide a saveable Skill body; run or obtain the baseline first. Do not keep a pre-test draft as if it were the final Skill.
+
 Do not infer that a Skill is needed from a successful example alone. A useful test shows behavior that fails without the guidance and improves with it.
 
 ### 3. GREEN: write the smallest Skill
@@ -65,6 +67,7 @@ When creating or updating a Skill, report:
 - Keep process rules in the Skill and detailed domain material in references.
 - Prefer a positive recipe or output contract over a long prohibition list.
 - Do not include personal identity, employer information, internal URLs, credentials, private paths, proprietary datasets, or unverifiable claims.
+- Use repository-relative paths in user-facing output; do not echo local absolute paths or usernames unless the user explicitly needs them.
 - Do not duplicate lifecycle orchestration rules from `adaptive-project-lifecycle`; link or defer to that Skill when appropriate.
 - Do not create README, installation, changelog, or narrative files inside an individual Skill unless the target runtime explicitly requires them.
 

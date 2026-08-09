@@ -45,6 +45,8 @@ Use a RED/GREEN/REFACTOR loop:
 5. Test paraphrases and unrelated requests.
 6. Patch only observed gaps and re-test.
 
+The baseline is a hard gate: a completed Skill body, frontmatter block, or saveable guidance code block must not be authored before the failure is observed. An immediate user request may produce a test plan or package boundary, but not a finished Skill body before RED.
+
 For discipline Skills, include time, authority, sunk-cost, or exhaustion pressure in at least three scenarios. For shaping or reference Skills, test output shape, retrieval, and missing-information cases instead.
 
 ## Privacy and portability

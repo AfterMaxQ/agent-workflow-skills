@@ -84,6 +84,8 @@ Use this to change the plan when needed. Do not produce a long philosophical ess
 5. If evidence changes the assumptions, update the plan or return to the design decision instead of patching blindly.
 6. Verify the result with tests, metrics, sample comparisons, file checks, or execution output. Generated code or a finished plan is not completion evidence.
 
+Use repository-relative paths in user-facing updates. Do not echo local absolute paths, usernames, credentials, or internal URLs unless the user explicitly needs that exact value and the environment permits disclosure.
+
 If the user authorized direct execution, do not add an unnecessary approval pause; still disclose the chosen approach, material assumptions, and verification method before acting.
 
 ## Archive and close
