@@ -71,6 +71,19 @@ When creating or updating a Skill, report:
 - Do not duplicate lifecycle orchestration rules from `adaptive-project-lifecycle`; link or defer to that Skill when appropriate.
 - Do not create README, installation, changelog, or narrative files inside an individual Skill unless the target runtime explicitly requires them.
 
+## Stable-file and prompt boundary
+
+Treat `SKILL.md`, runtime prompts, README files, and other tracked guidance as durable interfaces, not as logs of the current editing session.
+
+- Describe only behavior, contracts, and repository structure that remain valid beyond the current commit.
+- Do not add commit summaries, release disclaimers, agent reasoning, review commentary, or explanations of what was not published to a target Skill or public README.
+- Use the current tracked repository as the source for package lists and paths. Do not promote names from conversation history, ignored directories, local notes, or superseded plans into public guidance.
+- When the user excludes an asset, omit it from public package lists and directory trees. Enforce the boundary with file selection and ignore rules, not explanatory prose in the target document.
+- When editing a prompt or Skill, change the smallest general rule that governs the whole behavior class. Do not append a one-off rule that merely explains the last mistake.
+- Keep editing rationale in the final response, project artifact, commit message, or review description according to the active workflow.
+
+Before reporting completion, inspect the changed-file list and full diff. Remove every unrequested file, section, sentence, example, or directory entry. A new sentence must pass this test: it is durable, useful to a future user, and supported by the current tracked files.
+
 ## References
 
 - [Skill writing standard](references/skill-writing-standard.md)

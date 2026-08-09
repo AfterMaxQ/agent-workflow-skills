@@ -65,3 +65,6 @@ Public Skills contain generalized rules, not personal profiles or company facts.
 - Unrelated prompts do not trigger it unnecessarily.
 - Privacy scan is clean.
 - Package validation passes.
+- Public package lists and directory trees match the current tracked repository.
+- No session-specific, commit-specific, or agent-explanatory text was added to durable guidance.
+- Every new rule is generalized and useful beyond the observed incident.

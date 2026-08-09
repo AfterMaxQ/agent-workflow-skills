@@ -52,6 +52,14 @@ Use this concise English baseline, then add project-specific rules only when the
 - Define an observable success check before implementation.
 - Verify the actual result and report evidence, limitations, and next actions.
 
+## Stable Files and Public Documents
+
+- Treat README files, prompts, configuration, and tracked guidance as durable interfaces, not logs of the current session.
+- Describe only the current tracked repository structure and stable behavior. Do not infer public files from conversation history, ignored directories, local notes, or superseded plans.
+- Keep commit summaries, agent reasoning, review commentary, temporary exclusions, and explanations of the current edit outside target documents.
+- When the user excludes an asset, omit it from public trees and package lists; enforce the boundary through file selection and ignore rules.
+- Before completion, inspect the changed-file list and full diff and remove every unrequested file, section, sentence, or directory entry.
+
 ## Skills and Rules
 
 - Do not invoke an optional project Skill only to import its procedure unless the user names it or the active workflow explicitly routes to it.

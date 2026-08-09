@@ -22,9 +22,24 @@ Before acting, state the smallest useful intake summary:
 - complexity level (`L0`-`L3`) and why;
 - standard/custom mode recommendation;
 - execution-boundary recommendation, including whether source or runtime isolation is needed;
+- allowed files and explicit exclusions when editing an existing repository;
 - whether a document or approval gate adds value.
 
 For a clear L0 task, keep this to a few lines and proceed.
+
+## Preserve document boundaries
+
+When editing an existing repository or public document, separate durable project content from temporary execution commentary:
+
+- Use the current tracked repository structure as the source for public file and directory descriptions. Do not infer public assets from prior conversation context, ignored directories, local notes, or superseded plans.
+- Keep README and other stable public documents focused on the repository's lasting contract: what it is, how to install it, and how to use it.
+- Do not add session-specific explanations, commit summaries, release disclaimers, agent reasoning, private paths, ignored assets, or statements about what was not published unless the user explicitly asks for that durable policy.
+- Put temporary rationale in the final response, commit message, review description, or the selected project artifact—not in the target document.
+- Treat an explicit user exclusion as a scope boundary. Do not mention the excluded asset in a public tree or package list merely to explain its exclusion.
+
+Before editing, state the allowed files and exclusions when the boundary is material. After editing, inspect `git diff --name-status` and the full diff of changed documents; remove every unrequested file, section, sentence, or directory entry.
+
+Apply this durability check to every new sentence: would it remain true after the next commit, help a new user, and be supported by the current tracked files? If not, remove it.
 
 ## Choose process weight
 
